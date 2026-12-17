@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+  <defs>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.14"/>
+      </feComponentTransfer>
+    </filter>
+    <pattern id="halftone" width="10" height="10" patternUnits="userSpaceOnUse">
+      <circle cx="5" cy="5" r="2.2" fill="#EAEAE6" opacity="0.22"/>
+    </pattern>
+  </defs>
+
+  <!-- Dark matte surface -->
+  <rect width="1200" height="750" fill="#070707"/>
+  <rect width="1200" height="750" fill="url(#halftone)" opacity="0.35"/>
+
+  <!-- Poster 1 (Left Tilted) -->
+  <g transform="translate(115, 70) rotate(-3)">
+    <rect width="430" height="590" fill="#101010" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/>
+    <rect x="24" y="24" width="382" height="220" fill="#EAEAE6"/>
+    <circle cx="215" cy="134" r="78" fill="#070707"/>
+    <circle cx="215" cy="134" r="46" fill="none" stroke="#EAEAE6" stroke-width="2" stroke-dasharray="6 4"/>
+    <rect x="206" y="129" width="7" height="7" fill="#EAEAE6"/>
+    <rect x="217" y="129" width="7" height="7" fill="#EAEAE6"/>
+    <text x="24" y="310" fill="#F2F2F0" font-family="Helvetica, Arial, sans-serif" font-weight="800" font-size="62" letter-spacing="-2">VISUAL</text>
+    <text x="24" y="370" fill="#F2F2F0" font-family="Helvetica, Arial, sans-serif" font-weight="800" font-size="62" letter-spacing="-2">ARCHIVE</text>
+    <text x="24" y="425" fill="#888884" font-family="monospace" font-size="14" letter-spacing="3">ISSUE 01 // KERALA EDITION</text>
+    <line x1="24" y1="455" x2="406" y2="455" stroke="rgba(255,255,255,0.25)"/>
+    <text x="24" y="492" fill="#A8A8A4" font-family="monospace" font-size="13" letter-spacing="2">EVERY FRAME TELLS A STORY.</text>
+    <text x="24" y="546" fill="#6C6C68" font-family="monospace" font-size="12" letter-spacing="3">SHAMIL STUDIO &mdash; 2026</text>
+  </g>
+
+  <!-- Poster 2 (Right Overlapping) -->
+  <g transform="translate(615, 95) rotate(2.5)">
+    <rect width="450" height="590" fill="#EAEAE6" stroke="#111" stroke-width="1.5"/>
+    <text x="28" y="64" fill="#080808" font-family="monospace" font-size="13" letter-spacing="3">[ POSTER SERIES / 06 ]</text>
+    <line x1="28" y1="84" x2="422" y2="84" stroke="#080808" stroke-width="2"/>
+    <text x="28" y="178" fill="#080808" font-family="Helvetica, Arial, sans-serif" font-weight="900" font-size="88" letter-spacing="-4">RAW</text>
+    <text x="28" y="256" fill="#080808" font-family="Helvetica, Arial, sans-serif" font-weight="900" font-size="88" letter-spacing="-4">FORM</text>
+    <rect x="28" y="290" width="394" height="190" fill="#080808"/>
+    <rect x="28" y="290" width="394" height="190" fill="url(#halftone)"/>
+    <text x="225" y="398" text-anchor="middle" fill="#EAEAE6" font-family="monospace" font-size="22" letter-spacing="8">BEYOND ORDINARY</text>
+    <text x="28" y="528" fill="#080808" font-family="monospace" font-size="13" letter-spacing="2">GRAPHIC DESIGN &middot; STREETWEAR &middot; MOTION</text>
+    <rect x="28" y="548" width="12" height="12" fill="#080808"/>
+    <rect x="46" y="548" width="12" height="12" fill="#080808"/>
+    <text x="422" y="559" text-anchor="end" fill="#080808" font-family="monospace" font-size="12" letter-spacing="2">SHAMIL</text>
+  </g>
+
+  <!-- Subtle film grain overlay -->
+  <rect width="1200" height="750" filter="url(#grain)"/>
+</svg>

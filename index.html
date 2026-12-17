@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SHAMIL — Visuals in Motion | Video Editor, Visual Creator &amp; Graphic Designer</title>
+  <meta
+    name="description"
+    content="Portfolio of Muhammed Shamil — Video Editor, Visual Storyteller, Graphic Designer, and Fashion Content Creator based in Kerala, India. Turning ordinary moments into extraordinary visuals."
+  />
+  <meta
+    name="keywords"
+    content="Muhammed Shamil, Shamil portfolio, Video Editor Kerala, Visual Creator, Graphic Designer, Motion Graphics, Streetwear Content, Urban Edge"
+  />
+  <meta property="og:title" content="SHAMIL — Visuals in Motion" />
+  <meta
+    property="og:description"
+    content="Creating visuals, shaping stories, and capturing moments through a creative lens."
+  />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#070707" />
+
+  <!-- Editorial Typography: Syne (Display), Space Grotesk / Inter (Body), Space Mono (Technical Labels) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Syne:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Subtle 35mm Film Grain Overlay -->
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- Custom Desktop Cursor -->
+  <div class="custom-cursor" id="customCursor" aria-hidden="true">
+    <span class="cursor-dot"></span>
+    <span class="cursor-ring">
+      <span class="cursor-label" id="cursorLabel"></span>
+    </span>
+  </div>
+
+  <!-- Minimal Editorial Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="#hero" class="brand-wordmark" aria-label="Shamil Home" data-cursor="TOP">
+        shämil
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary Navigation">
+        <a href="#about" class="nav-link"><span class="sq-bullet" aria-hidden="true"></span>ABOUT</a>
+        <a href="#work" class="nav-link"><span class="sq-bullet" aria-hidden="true"></span>WORK</a>
+        <a href="#skills" class="nav-link"><span class="sq-bullet" aria-hidden="true"></span>SKILLS</a>
+        <a href="#branding" class="nav-link"><span class="sq-bullet" aria-hidden="true"></span>URBAN EDGE</a>
+        <a href="#philosophy" class="nav-link"><span class="sq-bullet" aria-hidden="true"></span>PHILOSOPHY</a>
+        <a href="#contact" class="nav-link"><span class="sq-bullet" aria-hidden="true"></span>CONTACT</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="bracket-btn header-manage-btn"
+          id="openEditorBtn"
+          data-cursor="EDIT"
+          title="Upload media or customize project placeholders"
+        >
+          [ + MANAGE PROJECTS ]
+        </button>
+        <button
+          type="button"
+          class="mobile-menu-toggle"
+          id="mobileMenuToggle"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+          aria-label="Toggle navigation menu"
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <nav class="mobile-nav-links" aria-label="Mobile Navigation">
+      <a href="#about" class="mobile-nav-link">01 / ABOUT</a>
+      <a href="#work" class="mobile-nav-link">02 / SELECTED WORK</a>
+      <a href="#skills" class="mobile-nav-link">03 / CREATIVE SKILLS</a>
+      <a href="#branding" class="mobile-nav-link">04 / URBAN EDGE</a>
+      <a href="#philosophy" class="mobile-nav-link">05 / PHILOSOPHY</a>
+      <a href="#contact" class="mobile-nav-link">06 / CONTACT</a>
+      <button type="button" class="bracket-btn mobile-manage-trigger" id="mobileEditorBtn">
+        [ + MANAGE / UPLOAD PROJECTS ]
+      </button>
+    </nav>
+    <div class="mobile-drawer-meta">
+      <p>MUHAMMED SHAMIL — KERALA, INDIA</p>
+      <p>TURNING ORDINARY MOMENTS INTO EXTRAORDINARY VISUALS.</p>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <!-- =========================================================
+         HERO SECTION
+         ========================================================= -->
+    <section class="hero-section" id="hero" aria-label="Hero">
+      <div class="hero-media-layer" aria-hidden="true">
+        <video
+          id="heroBgVideo"
+          class="hero-bg-video"
+          autoplay
+          muted
+          loop
+          playsinline
+          poster="assets/images/hero-portrait.jpg"
+        ></video>
+        <img
+          id="heroBgImage"
+          class="hero-bg-image"
+          src="assets/images/hero-portrait.jpg"
+          alt="Monochrome editorial portrait of Muhammed Shamil"
+        />
+        <canvas id="heroAmbientCanvas" class="hero-ambient-canvas"></canvas>
+        <div class="hero-vignette"></div>
+      </div>
+
+      <div class="hero-content container">
+        <!-- Top Editorial Row -->
+        <div class="hero-top-grid">
+          <div class="hero-headline-wrap reveal-up">
+            <p class="hero-eyebrow">
+              <span class="twin-squares" aria-hidden="true"><span></span><span></span></span>
+              MUHAMMED SHAMIL &middot; KERALA, INDIA
+            </p>
+            <h1 class="hero-title">
+              <span class="line">SHAMIL &mdash;</span>
+              <span class="line">VISUALS</span>
+              <span class="line">IN MOTION.</span>
+            </h1>
+          </div>
+
+          <div class="hero-top-meta reveal-up" style="--delay: 120ms">
+            <span class="twin-squares" aria-hidden="true"><span></span><span></span></span>
+            <p class="micro-copy">
+              VIDEO EDITOR &middot; VISUAL CREATOR &middot; GRAPHIC DESIGNER.
+              CRAFTING FRAMES THAT FEEL AS INTENTIONAL AS THEY LOOK.
+            </p>
+          </div>
+        </div>
+
+        <!-- Middle Editorial Row -->
+        <div class="hero-mid-grid">
+          <div class="hero-sub-block reveal-up" style="--delay: 180ms">
+            <p class="hero-subheading" id="heroSubheading">
+              Creating visuals, shaping stories, and capturing moments through a creative lens.
+            </p>
+            <div class="hero-cta-row">
+              <a href="#work" class="btn-editorial-primary" data-cursor="EXPLORE">
+                <span>EXPLORE MY WORK</span>
+                <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+              </a>
+              <a href="#contact" class="bracket-btn btn-editorial-ghost" data-cursor="CONNECT">
+                [ CONTACT ME ]
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Split Row (Inspired by Reference Split Typography) -->
+        <div class="hero-bottom-grid">
+          <div class="hero-bottom-caption reveal-up" style="--delay: 240ms">
+            <p class="micro-copy muted">
+              WORKING ACROSS FILM EDITING, MOTION DESIGN, FASHION REELS, AND STREETWEAR
+              BRANDING TO TURN ORDINARY MOMENTS INTO EXTRAORDINARY VISUALS.
+            </p>
+          </div>
+
+          <div class="hero-split-statement reveal-up" style="--delay: 300ms" aria-hidden="true">
+            <span>TURNING</span>
+            <span>ORDINARY</span>
+            <span>INTO CINEMA</span>
+          </div>
+        </div>
+      </div>
+
+      <a href="#about" class="scroll-indicator" aria-label="Scroll to About section" data-cursor="SCROLL">
+        <span class="scroll-line"></span>
+        <span class="scroll-text">SCROLL</span>
+      </a>
+    </section>
+
+    <!-- =========================================================
+         ABOUT ME & EDITORIAL MOODBOARD
+         ========================================================= -->
+    <section class="section about-section" id="about">
+      <div class="container">
+        <div class="editorial-top-split">
+          <div class="marker-col reveal-up">
+            <span class="twin-squares" aria-hidden="true"><span></span><span></span></span>
+            <span class="section-index">01 / ABOUT</span>
+          </div>
+          <div class="statement-col reveal-up" style="--delay: 80ms">
+            <h2 class="section-lead-title">
+              TURNING ORDINARY MOMENTS INTO EXTRAORDINARY VISUALS.
+            </h2>
+          </div>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-copy-col reveal-up" style="--delay: 140ms">
+            <p class="about-lead">
+              I'm Shamil, a creative enthusiast passionate about video editing, visual
+              storytelling, graphic design, and fashion aesthetics. I enjoy experimenting
+              with visuals, exploring creative techniques, and transforming simple ideas
+              into engaging experiences.
+            </p>
+            <p class="about-body">
+              From cinematic edits and motion graphics to streetwear-inspired visuals and
+              branding, I believe every frame has a story worth telling.
+            </p>
+
+            <div class="identity-meta-list">
+              <div class="meta-row">
+                <span class="meta-key">NAME</span>
+                <span class="meta-val">Muhammed Shamil</span>
+              </div>
+              <div class="meta-row">
+                <span class="meta-key">DISCIPLINES</span>
+                <span class="meta-val">Video Editor &middot; Visual Creator &middot; Graphic Designer</span>
+              </div>
+              <div class="meta-row">
+                <span class="meta-key">BASE</span>
+                <span class="meta-val">Kerala, India</span>
+              </div>
+              <div class="meta-row">
+                <span class="meta-key">INTERESTS</span>
+                <span class="meta-val">Film, Motion, Fashion, Streetwear, Photography, Branding</span>
+              </div>
+            </div>
+
+            <a href="#skills" class="bracket-btn" data-cursor="SKILLS">[ ABOUT MY CRAFT ]</a>
+          </div>
+
+          <div class="about-moodboard-col reveal-up" style="--delay: 200ms">
+            <div class="moodboard-frame frame-a">
+              <span class="crop-marks" aria-hidden="true"></span>
+              <img
+                src="assets/images/cinema-still.jpg"
+                alt="Monochrome cinematic frame with anamorphic reflections"
+                loading="lazy"
+              />
+              <div class="frame-caption">
+                <span class="micro-copy">01 / CINEMATIC FRAMING</span>
+                <span class="micro-copy muted">35MM GRAIN &amp; MOOD</span>
+              </div>
+            </div>
+
+            <div class="moodboard-frame frame-b">
+              <span class="crop-marks" aria-hidden="true"></span>
+              <img
+                src="assets/images/fashion-lookbook.jpg"
+                alt="Monochrome streetwear lookbook frame"
+                loading="lazy"
+              />
+              <div class="frame-caption">
+                <span class="micro-copy">02 / STREETWEAR AESTHETICS</span>
+                <span class="micro-copy muted">EDITORIAL DIRECTION</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SELECTED PROJECTS (INDEX + LARGE VISUAL GALLERY)
+         ========================================================= -->
+    <section class="section work-section" id="work">
+      <div class="container">
+        <div class="work-header-row reveal-up">
+          <div class="work-title-group">
+            <span class="twin-squares" aria-hidden="true"><span></span><span></span></span>
+            <div>
+              <span class="section-index">02 / ARCHIVE</span>
+              <h2 class="section-heading">SELECTED WORK</h2>
+            </div>
+          </div>
+
+          <div class="work-controls">
+            <button
+              type="button"
+              class="bracket-btn"
+              id="workOpenEditorBtn"
+              data-cursor="UPLOAD"
+            >
+              [ + UPLOAD / EDIT PROJECT ]
+            </button>
+          </div>
+        </div>
+
+        <!-- Category Filter Bar -->
+        <div class="category-filter-bar reveal-up" role="tablist" aria-label="Project Categories" id="categoryFilterBar">
+          <!-- Populated dynamically from PORTFOLIO_DATA.categories -->
+        </div>
+        <p class="category-description micro-copy muted" id="categoryDescription"></p>
+
+        <!-- Reference-Inspired Interactive Split Index + Live Preview -->
+        <div class="selected-work-split reveal-up" style="--delay: 120ms">
+          <div class="work-live-preview">
+            <div class="preview-card-shell" id="activeProjectPreviewCard" data-cursor="VIEW">
+              <span class="crop-marks" aria-hidden="true"></span>
+              <div class="preview-media-wrap" id="activePreviewMediaWrap">
+                <img
+                  id="activePreviewImg"
+                  src="assets/images/cinema-still.jpg"
+                  alt="Selected project preview"
+                />
+              </div>
+              <div class="preview-card-meta">
+                <div class="preview-meta-top">
+                  <span class="micro-copy" id="activePreviewCat">CINEMATIC EDITS</span>
+                  <span class="micro-copy muted" id="activePreviewYear">2026</span>
+                </div>
+                <h3 class="preview-card-title" id="activePreviewTitle">MONSOON NOCTURNE</h3>
+                <p class="preview-card-desc" id="activePreviewDesc"></p>
+                <div class="preview-card-actions">
+                  <button type="button" class="bracket-btn" id="openActiveLightboxBtn">
+                    [ PREVIEW IN LIGHTBOX ]
+                  </button>
+                  <span class="micro-copy muted" id="activePreviewDuration">01:45</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="work-index-list" id="workIndexList" role="list">
+            <!-- Interactive rows populated via JS -->
+          </div>
+        </div>
+
+        <!-- Large Visual Thumbnail Gallery Grid -->
+        <div class="gallery-grid-header reveal-up">
+          <div class="gallery-sub-title">
+            <span class="twin-squares" aria-hidden="true"><span></span><span></span></span>
+            <span>VISUAL GALLERY &amp; INTERACTIVE PREVIEWS</span>
+          </div>
+          <span class="micro-copy muted" id="projectCountLabel">06 PROJECTS</span>
+        </div>
+
+        <div class="projects-visual-grid" id="projectsVisualGrid">
+          <!-- Large thumbnail cards populated via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         DIAGONAL CROSSED CREATIVE PHILOSOPHY TICKER
+         ========================================================= -->
+    <section class="ticker-band-section" aria-label="Creative Philosophy Ticker">
+      <div class="crossed-tickers">
+        <div class="ticker-strip ticker-strip-a">
+          <div class="ticker-track" aria-hidden="true">
+            <span><i class="sq-dark"></i>EVERY FRAME TELLS A STORY</span>
+            <span><i class="sq-dark"></i>CREATE BEYOND THE ORDINARY</span>
+            <span><i class="sq-dark"></i>VISUALS SPEAK LOUDER</span>
+            <span><i class="sq-dark"></i>INSPIRED BY MOMENTS, DRIVEN BY CREATIVITY</span>
+            <span><i class="sq-dark"></i>IT'S NOT JUST EDITING. IT'S STORYTELLING</span>
+            <span><i class="sq-dark"></i>EVERY FRAME TELLS A STORY</span>
+            <span><i class="sq-dark"></i>CREATE BEYOND THE ORDINARY</span>
+            <span><i class="sq-dark"></i>VISUALS SPEAK LOUDER</span>
+            <span><i class="sq-dark"></i>INSPIRED BY MOMENTS, DRIVEN BY CREATIVITY</span>
+            <span><i class="sq-dark"></i>IT'S NOT JUST EDITING. IT'S STORYTELLING</span>
+          </div>
+        </div>
+
+        <div class="ticker-strip ticker-strip-b">
+          <div class="ticker-track reverse" aria-hidden="true">
+            <span><i class="sq-dark"></i>SHAMIL — VISUALS IN MOTION</span>
+            <span><i class="sq-dark"></i>VIDEO EDITING &middot; MOTION GRAPHICS</span>
+            <span><i class="sq-dark"></i>STREETWEAR AESTHETICS &middot; BRANDING</span>
+            <span><i class="sq-dark"></i>KERALA, INDIA &middot; CREATIVE DIRECTION</span>
+            <span><i class="sq-dark"></i>SHAMIL — VISUALS IN MOTION</span>
+            <span><i class="sq-dark"></i>VIDEO EDITING &middot; MOTION GRAPHICS</span>
+            <span><i class="sq-dark"></i>STREETWEAR AESTHETICS &middot; BRANDING</span>
+            <span><i class="sq-dark"></i>KERALA, INDIA &middot; CREATIVE DIRECTION</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CREATIVE SKILLS & PROCESS
+         ========================================================= -->
+    <section class="section skills-section" id="skills">
+      <div class="skills-backdrop" aria-hidden="true">
+        <img src="assets/images/hero-portrait.jpg" alt="" loading="lazy" />
+        <div class="skills-backdrop-overlay"></div>
+      </div>
+
+      <div class="container skills-inner">
+        <div class="skills-top-row reveal-up">
+          <div class="skills-heading-block">
+            <span class="twin-squares" aria-hidden="true"><span></span><span></span></span>
+            <span class="section-index">03 / CRAFT &amp; DISCIPLINES</span>
+            <h2 class="section-heading">INSIDE THE<br />CREATIVE PROCESS</h2>
+            <a href="#work" class="bracket-btn">[ EXPLORE PROJECTS ]</a>
+          </div>
+
+          <p class="micro-copy skills-side-note">
+            A VISUAL TOOLKIT BUILT AROUND CINEMA-GRADE TIMELINES, KINETIC MOTION SYSTEMS,
+            GRAPHIC PRECISION, AND MODERN STREETWEAR DIRECTION.
+          </p>
+        </div>
+
+        <div class="skills-cards-grid" id="skillsCardsGrid">
+          <!-- 4 Skill Cards populated dynamically with custom generative monochrome art -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         BRANDING CASE STUDY — URBAN EDGE
+         ========================================================= -->
+    <section class="section branding-section" id="branding">
+      <div class="container">
+        <div class="editorial-top-split reveal-up">
+          <div class="marker-col">
+            <span class="twin-squares" aria-hidden="true"><span></span><span></span></span>
+            <span class="section-index">04 / BRANDING CASE STUDY</span>
+          </div>
+          <div class="statement-col">
+            <span class="micro-copy muted">STREETWEAR CLOTHING BRAND CONCEPT</span>
+            <h2 class="branding-title">URBAN EDGE</h2>
+            <p class="branding-summary">
+              A streetwear clothing brand concept focused on imported streetwear, modern
+              fashion, and urban culture&mdash;engineered with brutalist monochrome
+              typography, utilitarian garment labels, and campaign-ready visuals.
+            </p>
+          </div>
+        </div>
+
+        <!-- Interactive Urban Edge Tabs -->
+        <div class="ue-tabs reveal-up" role="tablist" aria-label="Urban Edge Showcase">
+          <button type="button" class="ue-tab active" data-ue-tab="overview" role="tab" aria-selected="true">
+            01 / CAMPAIGN &amp; MOCKUPS
+          </button>
+          <button type="button" class="ue-tab" data-ue-tab="logos" role="tab" aria-selected="false">
+            02 / LOGO CONCEPTS
+          </button>
+          <button type="button" class="ue-tab" data-ue-tab="palette" role="tab" aria-selected="false">
+            03 / IDENTITY &amp; PALETTE
+          </button>
+          <button type="button" class="ue-tab" data-ue-tab="garments" role="tab" aria-selected="false">
+            04 / GRAPHICS &amp; HANG TAGS
+          </button>
+        </div>
+
+        <!-- Urban Edge Interactive Stage -->
+        <div class="ue-stage reveal-up" style="--delay: 120ms">
+          <!-- Tab 1: Overview / Campaign & Mockups -->
+          <div class="ue-panel active" id="ue-panel-overview">
+            <div class="ue-overview-grid">
+              <div class="ue-hero-visual" data-cursor="ZOOM" id="ueZoomBtn">
+                <span class="crop-marks" aria-hidden="true"></span>
+                <img
+                  src="assets/images/urban-edge-showcase.jpg"
+                  alt="Urban Edge streetwear apparel flatlay and woven hang tag mockup"
+                  loading="lazy"
+                />
+                <div class="ue-visual-badge">CONCEPT DROP // 01 &mdash; CLICK TO EXPAND</div>
+              </div>
+
+              <div class="ue-deliverables-col">
+                <h3 class="ue-subhead">SYSTEM DELIVERABLES</h3>
+                <ul class="ue-deliverable-list" id="ueDeliverableList"></ul>
+                <div class="ue-spec-box">
+                  <div class="spec-line"><span>POSITIONING</span><span>IMPORTED STREETWEAR / URBAN CULTURE</span></div>
+                  <div class="spec-line"><span>AESTHETIC</span><span>MONOCHROME / INDUSTRIAL / RAW</span></div>
+                  <div class="spec-line"><span>DIRECTION</span><span>MUHAMMED SHAMIL</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 2: Logo Concepts -->
+          <div class="ue-panel" id="ue-panel-logos">
+            <div class="ue-logos-grid">
+              <div class="ue-logo-card">
+                <span class="micro-copy muted">01 / PRIMARY WORDMARK</span>
+                <div class="ue-svg-stage">
+                  <svg viewBox="0 0 360 110" class="ue-svg" aria-label="Urban Edge primary wordmark">
+                    <rect x="8" y="8" width="344" height="94" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+                    <text x="180" y="64" text-anchor="middle" fill="#F2F2F2" font-family="Syne, sans-serif" font-weight="800" font-size="36" letter-spacing="6">URBAN EDGE</text>
+                    <text x="180" y="86" text-anchor="middle" fill="#888888" font-family="Space Mono, monospace" font-size="9" letter-spacing="4">IMPORTED STREETWEAR // EST. 2026</text>
+                  </svg>
+                </div>
+                <p class="micro-copy">Wide-tracked heavy sans wordmark for chest prints and digital banners.</p>
+              </div>
+
+              <div class="ue-logo-card">
+                <span class="micro-copy muted">02 / GEOMETRIC MONOGRAM</span>
+                <div class="ue-svg-stage">
+                  <svg viewBox="0 0 220 140" class="ue-svg" aria-label="Urban Edge UE geometric monogram">
+                    <rect x="55" y="18" width="110" height="104" fill="none" stroke="#F2F2F2" stroke-width="3"/>
+                    <path d="M76 38 V86 H104 V38 M120 38 H148 M120 70 H144 M120 102 H148 M120 38 V102" fill="none" stroke="#F2F2F2" stroke-width="5" stroke-linecap="square"/>
+                    <rect x="61" y="24" width="6" height="6" fill="#F2F2F2"/>
+                    <rect x="153" y="110" width="6" height="6" fill="#F2F2F2"/>
+                  </svg>
+                </div>
+                <p class="micro-copy">Modular stencil emblem engineered for sleeve embroidery &amp; woven patches.</p>
+              </div>
+
+              <div class="ue-logo-card">
+                <span class="micro-copy muted">03 / GARMENT NECK LABEL</span>
+                <div class="ue-svg-stage">
+                  <svg viewBox="0 0 300 130" class="ue-svg" aria-label="Urban Edge woven neck label">
+                    <rect x="30" y="20" width="240" height="90" fill="#EAEAE6"/>
+                    <line x1="30" y1="30" x2="270" y2="30" stroke="#111" stroke-width="1" stroke-dasharray="3 3"/>
+                    <line x1="30" y1="100" x2="270" y2="100" stroke="#111" stroke-width="1" stroke-dasharray="3 3"/>
+                    <text x="150" y="64" text-anchor="middle" fill="#080808" font-family="Syne, sans-serif" font-weight="800" font-size="22" letter-spacing="4">URBAN EDGE</text>
+                    <text x="150" y="84" text-anchor="middle" fill="#444444" font-family="Space Mono, monospace" font-size="8" letter-spacing="2">SIZE L // HEAVYWEIGHT 280GSM</text>
+                  </svg>
+                </div>
+                <p class="micro-copy">High-contrast bone satin woven label with top/bottom stitch guides.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 3: Identity & Palette -->
+          <div class="ue-panel" id="ue-panel-palette">
+            <div class="ue-palette-grid" id="uePaletteGrid">
+              <!-- Copyable swatches populated via JS -->
+            </div>
+            <div class="ue-type-specimen">
+              <div class="type-row">
+                <span class="micro-copy muted">DISPLAY TYPEFACE</span>
+                <span class="specimen-display">SYNE EXTRABOLD &mdash; RAW URBAN ENERGY</span>
+              </div>
+              <div class="type-row">
+                <span class="micro-copy muted">TECHNICAL SPEC TYPE</span>
+                <span class="specimen-mono">SPACE MONO &mdash; LOT NO. 004 / 100% COMBED COTTON</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 4: Clothing Graphics & Hang Tags -->
+          <div class="ue-panel" id="ue-panel-garments">
+            <div class="ue-garments-grid">
+              <!-- Oversized Back-Print Graphic Mockup -->
+              <div class="ue-garment-card">
+                <span class="micro-copy muted">OVERSIZED TEE // BACK GRAPHIC SPEC</span>
+                <div class="tee-graphic-preview">
+                  <div class="tee-print-box">
+                    <div class="tee-print-top">
+                      <span>UE&mdash;01</span>
+                      <span>KERALA / URBAN ARCHIVE</span>
+                    </div>
+                    <div class="tee-print-hero">
+                      CREATE<br />BEYOND<br />THE EDGE
+                    </div>
+                    <div class="tee-print-bars" aria-hidden="true">
+                      <span></span><span></span><span></span><span></span><span></span><span></span>
+                    </div>
+                    <div class="tee-print-foot">
+                      <span>HEAVYWEIGHT DROP SHOULDER</span>
+                      <span>280 GSM</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Interactive Woven Hang Tag Mockup -->
+              <div class="ue-garment-card">
+                <span class="micro-copy muted">SWING HANG TAG &amp; BARCODE SPEC</span>
+                <div class="hangtag-stage">
+                  <div class="hangtag-card">
+                    <div class="hangtag-hole" aria-hidden="true"></div>
+                    <div class="hangtag-brand">URBAN EDGE</div>
+                    <div class="hangtag-sub">IMPORTED STREETWEAR DIVISION</div>
+                    <div class="hangtag-specs">
+                      <div><span>STYLE</span><span>UE-OVS-04</span></div>
+                      <div><span>FABRIC</span><span>100% FRENCH TERRY</span></div>
+                      <div><span>FIT</span><span>BOXY / OVERSIZED</span></div>
+                      <div><span>DROP</span><span>ARCHIVE 2026</span></div>
+                    </div>
+                    <div class="hangtag-barcode" aria-hidden="true"></div>
+                    <div class="hangtag-serial">8 90421 00264 7</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CREATIVE PHILOSOPHY MANIFESTO
+         ========================================================= -->
+    <section class="section philosophy-section" id="philosophy">
+      <div class="container">
+        <div class="editorial-top-split reveal-up">
+          <div class="marker-col">
+            <span class="twin-squares" aria-hidden="true"><span></span><span></span></span>
+            <span class="section-index">05 / MANIFESTO</span>
+          </div>
+          <div class="statement-col">
+            <h2 class="section-heading">CREATIVE PHILOSOPHY</h2>
+          </div>
+        </div>
+
+        <ol class="philosophy-list" id="philosophyList">
+          <!-- Populated cleanly from PORTFOLIO_DATA.philosophy -->
+        </ol>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CONTACT SECTION
+         ========================================================= -->
+    <section class="section contact-section" id="contact">
+      <div class="container">
+        <div class="contact-top-split">
+          <div class="contact-left-col reveal-up">
+            <span class="twin-squares" aria-hidden="true"><span></span><span></span></span>
+            <h2 class="contact-heading">LET'S CREATE<br />SOMETHING DIFFERENT.</h2>
+            <p class="contact-description">
+              Have a creative idea, project, or collaboration in mind? Let's bring it to life.
+            </p>
+
+            <!-- Contact Form -->
+            <form class="contact-form" id="contactForm" novalidate>
+              <div class="form-row-2">
+                <div class="form-field">
+                  <label for="contactName">NAME</label>
+                  <input
+                    type="text"
+                    id="contactName"
+                    name="name"
+                    placeholder="Your name"
+                    required
+                  />
+                </div>
+                <div class="form-field">
+                  <label for="contactEmail">EMAIL</label>
+                  <input
+                    type="email"
+                    id="contactEmail"
+                    name="email"
+                    placeholder="you@example.com"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="contactSubject">SUBJECT</label>
+                <input
+                  type="text"
+                  id="contactSubject"
+                  name="subject"
+                  placeholder="Video Edit / Fashion Reel / Brand Identity / Collaboration"
+                  required
+                />
+              </div>
+
+              <div class="form-field">
+                <label for="contactMessage">MESSAGE</label>
+                <textarea
+                  id="contactMessage"
+                  name="message"
+                  rows="4"
+                  placeholder="Tell me about your vision, timeline, and creative direction..."
+                  required
+                ></textarea>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn-editorial-primary" data-cursor="SEND">
+                  <span>SEND MESSAGE</span>
+                  <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+                </button>
+                <p class="form-status micro-copy" id="formStatus" role="status" aria-live="polite"></p>
+              </div>
+            </form>
+          </div>
+
+          <div class="contact-right-col reveal-up" style="--delay: 140ms">
+            <div class="contact-right-header">
+              <span class="micro-copy muted">[ DIRECT CHANNELS &amp; DIRECTORY ]</span>
+            </div>
+
+            <!-- Editable Social & Contact Placeholders -->
+            <div class="contact-channels-list" id="contactChannelsList">
+              <!-- Populated from PORTFOLIO_DATA.contact.channels -->
+            </div>
+
+            <!-- Reference-Style 3-Column Bracket Directory -->
+            <div class="directory-columns">
+              <div class="dir-col">
+                <a href="#hero">[ HOME ]</a>
+                <a href="#about">[ ABOUT ]</a>
+                <a href="#work">[ SELECTED WORK ]</a>
+                <a href="#skills">[ SKILLS ]</a>
+                <a href="#branding">[ URBAN EDGE ]</a>
+                <a href="#contact">[ CONTACT ]</a>
+              </div>
+              <div class="dir-col">
+                <span>[ VIDEO EDITING ]</span>
+                <span>[ MOTION GRAPHICS ]</span>
+                <span>[ GRAPHIC DESIGN ]</span>
+                <span>[ CREATIVE DIRECTION ]</span>
+                <span>[ BRAND IDENTITY ]</span>
+              </div>
+              <div class="dir-col" id="directorySocialLinks">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       FOOTER WITH MONUMENTAL WORDMARK
+       ========================================================= -->
+  <footer class="site-footer">
+    <div class="container footer-top-meta">
+      <div class="footer-brand-block">
+        <p class="footer-title">SHAMIL &mdash; CREATIVE VISUALS.</p>
+        <p class="footer-tagline">Designed with creativity. Built with passion.</p>
+      </div>
+
+      <div class="footer-socials" id="footerSocialIcons" aria-label="Social Media Links">
+        <!-- SVG social icons populated dynamically -->
+      </div>
+    </div>
+
+    <div class="monumental-wordmark-wrap" aria-hidden="true">
+      <div class="monumental-wordmark">
+        <span>S</span><span>H</span><span>Ä</span><span>M</span><span>I</span><span>L</span>
+      </div>
+    </div>
+
+    <div class="container footer-bottom-bar">
+      <p class="micro-copy muted">&copy; 2026 MUHAMMED SHAMIL &middot; KERALA, INDIA. ALL RIGHTS RESERVED.</p>
+      <a href="#hero" class="bracket-btn" data-cursor="TOP">[ BACK TO TOP &uarr; ]</a>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       PROJECT LIGHTBOX & VIDEO PLAYER MODAL
+       ========================================================= -->
+  <div
+    class="lightbox-modal"
+    id="lightboxModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="lightboxTitle"
+    aria-hidden="true"
+  >
+    <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+    <div class="lightbox-container">
+      <div class="lightbox-topbar">
+        <div class="lightbox-meta-left">
+          <span class="twin-squares" aria-hidden="true"><span></span><span></span></span>
+          <span class="micro-copy" id="lightboxCategory">CATEGORY</span>
+          <span class="micro-copy muted" id="lightboxYear">2026</span>
+        </div>
+        <div class="lightbox-controls">
+          <button type="button" class="bracket-btn" id="lightboxPrevBtn">[ &larr; PREV ]</button>
+          <button type="button" class="bracket-btn" id="lightboxNextBtn">[ NEXT &rarr; ]</button>
+          <button type="button" class="bracket-btn" id="lightboxCloseBtn">[ CLOSE &times; ]</button>
+        </div>
+      </div>
+
+      <div class="lightbox-body">
+        <div class="lightbox-media-stage" id="lightboxMediaStage">
+          <!-- Injects <img> or <video controls autoplay loop> -->
+        </div>
+
+        <aside class="lightbox-info-panel">
+          <h3 class="lightbox-title" id="lightboxTitle">PROJECT TITLE</h3>
+          <p class="micro-copy muted" id="lightboxRole">ROLE / DISCIPLINE</p>
+          <p class="lightbox-description" id="lightboxDescription"></p>
+
+          <div class="lightbox-tools" id="lightboxTools"></div>
+
+          <div class="lightbox-links">
+            <a
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-editorial-primary"
+              id="lightboxExternalLink"
+            >
+              <span>OPEN PROJECT LINK</span>
+              <span aria-hidden="true">&nearr;</span>
+            </a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       EDITABLE PROJECT PLACEHOLDER MANAGER DRAWER
+       ========================================================= -->
+  <div
+    class="editor-drawer"
+    id="editorDrawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="editorDrawerTitle"
+    aria-hidden="true"
+  >
+    <div class="editor-backdrop" id="editorBackdrop"></div>
+    <div class="editor-panel">
+      <div class="editor-header">
+        <div>
+          <span class="micro-copy muted">PORTFOLIO STUDIO</span>
+          <h3 id="editorDrawerTitle">ADD / EDIT PROJECT PLACEHOLDERS</h3>
+        </div>
+        <button type="button" class="bracket-btn" id="closeEditorBtn">[ CLOSE &times; ]</button>
+      </div>
+
+      <p class="editor-hint">
+        Upload a video (.mp4/.webm) or image (.jpg/.png/.webp) from your device to preview it
+        instantly in your portfolio, or paste a media URL and export the updated config for
+        <code>data/portfolio-data.js</code>.
+      </p>
+
+      <form class="editor-form" id="projectEditorForm">
+        <div class="form-field">
+          <label for="editProjectSelect">SELECT EXISTING OR NEW SLOT</label>
+          <select id="editProjectSelect">
+            <option value="__new__">+ CREATE NEW PROJECT</option>
+          </select>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-field">
+            <label for="editTitle">PROJECT TITLE</label>
+            <input type="text" id="editTitle" placeholder="e.g. NIGHT DRIVE REEL" required />
+          </div>
+          <div class="form-field">
+            <label for="editCategory">CATEGORY</label>
+            <select id="editCategory">
+              <option value="cinematic-edits">Cinematic Edits</option>
+              <option value="fashion-streetwear">Fashion &amp; Streetwear</option>
+              <option value="social-media">Social Media Content</option>
+              <option value="motion-graphics">Motion Graphics</option>
+              <option value="graphic-design">Graphic Design</option>
+              <option value="branding-identity">Branding &amp; Identity</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-field">
+            <label for="editYear">YEAR</label>
+            <input type="text" id="editYear" value="2026" />
+          </div>
+          <div class="form-field">
+            <label for="editDuration">DURATION / FORMAT</label>
+            <input type="text" id="editDuration" placeholder="00:45 or 1080x1920" />
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="editRole">ROLE / TOOLS USED</label>
+          <input type="text" id="editRole" placeholder="EDITING / COLOUR GRADING / AFTER EFFECTS" />
+        </div>
+
+        <div class="form-field">
+          <label for="editMediaFile">UPLOAD VIDEO OR IMAGE (INSTANT LOCAL PREVIEW)</label>
+          <input type="file" id="editMediaFile" accept="video/*,image/*" />
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-field">
+            <label for="editMediaUrl">OR MEDIA PATH / URL</label>
+            <input type="text" id="editMediaUrl" placeholder="assets/videos/my-edit.mp4" />
+          </div>
+          <div class="form-field">
+            <label for="editExternalUrl">PROJECT EXTERNAL LINK</label>
+            <input type="text" id="editExternalUrl" placeholder="https://instagram.com/reel/..." />
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="editDescription">DESCRIPTION</label>
+          <textarea id="editDescription" rows="3" placeholder="Brief story, grading notes, or creative concept..."></textarea>
+        </div>
+
+        <div class="editor-btn-row">
+          <button type="submit" class="btn-editorial-primary">SAVE TO PREVIEW</button>
+          <button type="button" class="bracket-btn" id="exportJsonBtn">[ COPY UPDATED JSON ]</button>
+          <button type="button" class="bracket-btn" id="resetDataBtn">[ RESET DEFAULTS ]</button>
+        </div>
+        <p class="micro-copy" id="editorFeedback" role="status"></p>
+      </form>
+    </div>
+  </div>
+
+  <script src="data/portfolio-data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
